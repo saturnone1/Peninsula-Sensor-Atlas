@@ -1,0 +1,1006 @@
+{
+  "scenario_id": "SCN-KAMD-01",
+  "title": "한반도 통합 연동 기본 시나리오",
+  "start_time_utc": "2026-12-15T08:00:00Z",
+  "nodes": [
+    {
+      "code": "R1",
+      "name": "조기경보레이더",
+      "sw_unit": "EW-RDR-SW",
+      "kind": "sensor",
+      "link_role": "R1 ↔ KAOC/KAMD",
+      "status": "normal",
+      "pos": {
+        "lat": 37.55,
+        "lon": 128.45
+      },
+      "radar": {
+        "radius": 66,
+        "bearing_deg": 0,
+        "sweep_deg": 120,
+        "spec_label": "120° · 북향",
+        "range_km": 260
+      },
+      "cap_label": "탐지 섹터",
+      "cap_value": "120° 호형",
+      "latency_ms": 14,
+      "uptime": "99.8%"
+    },
+    {
+      "code": "R2",
+      "name": "이지스함 (SPY-1)",
+      "sw_unit": "AEGIS-SW",
+      "kind": "sensor",
+      "link_role": "R2 ↔ KAOC/KAMD",
+      "status": "normal",
+      "pos": {
+        "lat": 36.75,
+        "lon": 130.15
+      },
+      "cap_label": "연동 채널",
+      "cap_value": "상위 연동",
+      "latency_ms": 19,
+      "uptime": "99.5%"
+    },
+    {
+      "code": "R3",
+      "name": "E-737 통제기",
+      "sw_unit": "AEW-SW",
+      "kind": "sensor",
+      "link_role": "R3 ↔ KAOC/MCRC",
+      "status": "normal",
+      "pos": {
+        "lat": 37.15,
+        "lon": 125.6
+      },
+      "cap_label": "연동 채널",
+      "cap_value": "상위 연동",
+      "latency_ms": 22,
+      "uptime": "99.9%",
+      "altitude_ft": 32000
+    },
+    {
+      "code": "KA",
+      "name": "KAOC · MCRC",
+      "sw_unit": "KAOC-MCRC",
+      "kind": "upper",
+      "link_role": "최상위 ↔ KAMD",
+      "status": "normal",
+      "pos": {
+        "lat": 37.09,
+        "lon": 127.03
+      },
+      "cap_label": "상위 통제",
+      "cap_value": "영공·방공 총괄",
+      "latency_ms": 6,
+      "uptime": "100%"
+    },
+    {
+      "code": "OC",
+      "name": "KAMD 작전센터 (KTMO-Cell)",
+      "sw_unit": "KAMD-CTR",
+      "kind": "center",
+      "link_role": "KAMD ↔ ICC",
+      "status": "normal",
+      "pos": {
+        "lat": 36.88,
+        "lon": 127.18
+      },
+      "cap_label": "미사일방어",
+      "cap_value": "상위 센터",
+      "latency_ms": 8,
+      "uptime": "100%"
+    },
+    {
+      "code": "IC",
+      "name": "작전통제소 (ICC)",
+      "sw_unit": "ICC-CORE",
+      "kind": "icc",
+      "link_role": "ICC 기준 제대",
+      "status": "active",
+      "pos": {
+        "lat": 36.45,
+        "lon": 127.45
+      },
+      "cap_label": "하위 통제",
+      "cap_value": "3개 ECS",
+      "latency_ms": 4,
+      "uptime": "100%"
+    },
+    {
+      "code": "E1",
+      "name": "교전통제소-1 (ECS)",
+      "sw_unit": "ECS-SW-01",
+      "kind": "ecs",
+      "link_role": "ICC ↔ E1",
+      "status": "normal",
+      "pos": {
+        "lat": 36.25,
+        "lon": 126.75
+      },
+      "max_launchers": 8,
+      "cap_label": "제어 가능",
+      "cap_value": "MFR 1 · LCH ≤8",
+      "latency_ms": 11,
+      "uptime": "99.7%"
+    },
+    {
+      "code": "E2",
+      "name": "교전통제소-2 (ECS)",
+      "sw_unit": "ECS-SW-02",
+      "kind": "ecs",
+      "link_role": "ICC ↔ E2",
+      "status": "watch",
+      "pos": {
+        "lat": 35.65,
+        "lon": 127.55
+      },
+      "max_launchers": 8,
+      "cap_label": "제어 가능",
+      "cap_value": "MFR 1 · LCH ≤8",
+      "latency_ms": 16,
+      "uptime": "98.9%"
+    },
+    {
+      "code": "E3",
+      "name": "교전통제소-3 (ECS)",
+      "sw_unit": "ECS-SW-03",
+      "kind": "ecs",
+      "link_role": "ICC ↔ E3",
+      "status": "normal",
+      "pos": {
+        "lat": 35.9,
+        "lon": 128.75
+      },
+      "max_launchers": 8,
+      "cap_label": "제어 가능",
+      "cap_value": "MFR 1 · LCH ≤8",
+      "latency_ms": 12,
+      "uptime": "99.6%"
+    },
+    {
+      "code": "M1",
+      "name": "다기능레이더-1 (MFR)",
+      "sw_unit": "MFR-SW-01",
+      "kind": "radar",
+      "link_role": "E1 ↔ M1",
+      "status": "standby",
+      "pos": {
+        "lat": 35.95,
+        "lon": 126.55
+      },
+      "radar": {
+        "radius": 48,
+        "bearing_deg": -18,
+        "sweep_deg": 100,
+        "spec_label": "100° · 북서",
+        "range_km": 150
+      },
+      "cap_label": "탐지 섹터",
+      "cap_value": "100° 호형",
+      "latency_ms": 24,
+      "uptime": "97.4%"
+    },
+    {
+      "code": "V1",
+      "name": "발사대 포대-1",
+      "sw_unit": "LCH-SW-01",
+      "kind": "launcher",
+      "link_role": "E1 ↔ V1",
+      "status": "standby",
+      "pos": {
+        "lat": 35.8,
+        "lon": 126.95
+      },
+      "max_launchers": 8,
+      "cap_label": "제어 슬롯",
+      "cap_value": "최대 8대",
+      "latency_ms": 28,
+      "uptime": "98.1%"
+    },
+    {
+      "code": "M2",
+      "name": "다기능레이더-2 (MFR)",
+      "sw_unit": "MFR-SW-02",
+      "kind": "radar",
+      "link_role": "E2 ↔ M2",
+      "status": "standby",
+      "pos": {
+        "lat": 35.15,
+        "lon": 127.25
+      },
+      "radar": {
+        "radius": 48,
+        "bearing_deg": 0,
+        "sweep_deg": 100,
+        "spec_label": "100° · 북향",
+        "range_km": 150
+      },
+      "cap_label": "탐지 섹터",
+      "cap_value": "100° 호형",
+      "latency_ms": 21,
+      "uptime": "97.9%"
+    },
+    {
+      "code": "V2",
+      "name": "발사대 포대-2",
+      "sw_unit": "LCH-SW-02",
+      "kind": "launcher",
+      "link_role": "E2 ↔ V2",
+      "status": "standby",
+      "pos": {
+        "lat": 35.05,
+        "lon": 127.8
+      },
+      "max_launchers": 8,
+      "cap_label": "제어 슬롯",
+      "cap_value": "최대 8대",
+      "latency_ms": 25,
+      "uptime": "98.6%"
+    },
+    {
+      "code": "M3",
+      "name": "다기능레이더-3 (MFR)",
+      "sw_unit": "MFR-SW-03",
+      "kind": "radar",
+      "link_role": "E3 ↔ M3",
+      "status": "standby",
+      "pos": {
+        "lat": 35.35,
+        "lon": 128.45
+      },
+      "radar": {
+        "radius": 48,
+        "bearing_deg": 18,
+        "sweep_deg": 100,
+        "spec_label": "100° · 북동",
+        "range_km": 150
+      },
+      "cap_label": "탐지 섹터",
+      "cap_value": "100° 호형",
+      "latency_ms": 23,
+      "uptime": "97.5%"
+    },
+    {
+      "code": "V3",
+      "name": "발사대 포대-3",
+      "sw_unit": "LCH-SW-03",
+      "kind": "launcher",
+      "link_role": "E3 ↔ V3",
+      "status": "standby",
+      "pos": {
+        "lat": 35.2,
+        "lon": 129.05
+      },
+      "max_launchers": 8,
+      "cap_label": "제어 슬롯",
+      "cap_value": "최대 8대",
+      "latency_ms": 27,
+      "uptime": "98.2%"
+    }
+  ],
+  "links": [
+    {
+      "a": "R1",
+      "b": "KA",
+      "label": "항적·조기경보 연동"
+    },
+    {
+      "a": "R2",
+      "b": "KA",
+      "label": "해상 탐지 연동"
+    },
+    {
+      "a": "R3",
+      "b": "KA",
+      "label": "공중 감시 연동"
+    },
+    {
+      "a": "KA",
+      "b": "OC",
+      "label": "공중·탄도탄 상황 연동"
+    },
+    {
+      "a": "OC",
+      "b": "IC",
+      "label": "표적·지시·상태 연동"
+    },
+    {
+      "a": "IC",
+      "b": "E1",
+      "label": "표적배분·교전보고"
+    },
+    {
+      "a": "IC",
+      "b": "E2",
+      "label": "표적배분·교전보고"
+    },
+    {
+      "a": "IC",
+      "b": "E3",
+      "label": "표적배분·교전보고"
+    },
+    {
+      "a": "E1",
+      "b": "M1",
+      "label": "레이더 통제·탐지정보"
+    },
+    {
+      "a": "E1",
+      "b": "V1",
+      "label": "교전지시·무장상태"
+    },
+    {
+      "a": "E2",
+      "b": "M2",
+      "label": "레이더 통제·탐지정보"
+    },
+    {
+      "a": "E2",
+      "b": "V2",
+      "label": "교전지시·무장상태"
+    },
+    {
+      "a": "E3",
+      "b": "M3",
+      "label": "레이더 통제·탐지정보"
+    },
+    {
+      "a": "E3",
+      "b": "V3",
+      "label": "교전지시·무장상태"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "TRK-001",
+      "callsign": "HOSTILE-01",
+      "track_type": "고속기",
+      "start": {
+        "lat": 40.18,
+        "lon": 129.17
+      },
+      "heading_deg": 167.4,
+      "speed": 0.0267,
+      "altitude_ft": 27000,
+      "speed_kts": 480
+    },
+    {
+      "id": "TRK-002",
+      "callsign": "HOSTILE-02",
+      "track_type": "전폭기",
+      "start": {
+        "lat": 40.5,
+        "lon": 126.61
+      },
+      "heading_deg": 182,
+      "speed": 0.0339,
+      "altitude_ft": 26000,
+      "speed_kts": 610
+    },
+    {
+      "id": "TRK-003",
+      "callsign": "HOSTILE-03",
+      "track_type": "정찰기",
+      "start": {
+        "lat": 39.39,
+        "lon": 127.28
+      },
+      "heading_deg": 189.9,
+      "speed": 0.0311,
+      "altitude_ft": 24000,
+      "speed_kts": 560
+    },
+    {
+      "id": "TRK-004",
+      "callsign": "HOSTILE-04",
+      "track_type": "순항체",
+      "start": {
+        "lat": 39.91,
+        "lon": 128.77
+      },
+      "heading_deg": 187.5,
+      "speed": 0.0328,
+      "altitude_ft": 23000,
+      "speed_kts": 590
+    },
+    {
+      "id": "TRK-005",
+      "callsign": "HOSTILE-05",
+      "track_type": "전투기",
+      "start": {
+        "lat": 38.36,
+        "lon": 127.75
+      },
+      "heading_deg": 180.1,
+      "speed": 0.0261,
+      "altitude_ft": 39000,
+      "speed_kts": 470
+    },
+    {
+      "id": "TRK-006",
+      "callsign": "HOSTILE-06",
+      "track_type": "고속기",
+      "start": {
+        "lat": 39.22,
+        "lon": 130.41
+      },
+      "heading_deg": 162.7,
+      "speed": 0.0272,
+      "altitude_ft": 28000,
+      "speed_kts": 490
+    },
+    {
+      "id": "TRK-007",
+      "callsign": "HOSTILE-07",
+      "track_type": "전폭기",
+      "start": {
+        "lat": 39.71,
+        "lon": 130.42
+      },
+      "heading_deg": 169.9,
+      "speed": 0.0261,
+      "altitude_ft": 24000,
+      "speed_kts": 470
+    },
+    {
+      "id": "TRK-008",
+      "callsign": "HOSTILE-08",
+      "track_type": "정찰기",
+      "start": {
+        "lat": 41.26,
+        "lon": 126.78
+      },
+      "heading_deg": 162.5,
+      "speed": 0.0272,
+      "altitude_ft": 28000,
+      "speed_kts": 490
+    },
+    {
+      "id": "TRK-009",
+      "callsign": "HOSTILE-09",
+      "track_type": "순항체",
+      "start": {
+        "lat": 40.07,
+        "lon": 128.16
+      },
+      "heading_deg": 194.6,
+      "speed": 0.0378,
+      "altitude_ft": 29000,
+      "speed_kts": 680
+    },
+    {
+      "id": "TRK-010",
+      "callsign": "HOSTILE-10",
+      "track_type": "전투기",
+      "start": {
+        "lat": 41.33,
+        "lon": 130.44
+      },
+      "heading_deg": 175.2,
+      "speed": 0.0322,
+      "altitude_ft": 38000,
+      "speed_kts": 580
+    },
+    {
+      "id": "TRK-011",
+      "callsign": "HOSTILE-11",
+      "track_type": "고속기",
+      "start": {
+        "lat": 40.89,
+        "lon": 126.37
+      },
+      "heading_deg": 170.9,
+      "speed": 0.0311,
+      "altitude_ft": 38000,
+      "speed_kts": 560
+    },
+    {
+      "id": "TRK-012",
+      "callsign": "HOSTILE-12",
+      "track_type": "전폭기",
+      "start": {
+        "lat": 41.27,
+        "lon": 126.63
+      },
+      "heading_deg": 166.9,
+      "speed": 0.0317,
+      "altitude_ft": 19000,
+      "speed_kts": 570
+    },
+    {
+      "id": "TRK-013",
+      "callsign": "HOSTILE-13",
+      "track_type": "정찰기",
+      "start": {
+        "lat": 41.16,
+        "lon": 125.98
+      },
+      "heading_deg": 183.5,
+      "speed": 0.0261,
+      "altitude_ft": 28000,
+      "speed_kts": 470
+    },
+    {
+      "id": "TRK-014",
+      "callsign": "HOSTILE-14",
+      "track_type": "순항체",
+      "start": {
+        "lat": 41.36,
+        "lon": 126.85
+      },
+      "heading_deg": 174.7,
+      "speed": 0.0294,
+      "altitude_ft": 39000,
+      "speed_kts": 530
+    },
+    {
+      "id": "TRK-015",
+      "callsign": "HOSTILE-15",
+      "track_type": "전투기",
+      "start": {
+        "lat": 40.09,
+        "lon": 129.86
+      },
+      "heading_deg": 173.8,
+      "speed": 0.0361,
+      "altitude_ft": 38000,
+      "speed_kts": 650
+    },
+    {
+      "id": "TRK-016",
+      "callsign": "HOSTILE-16",
+      "track_type": "고속기",
+      "start": {
+        "lat": 41.74,
+        "lon": 129.32
+      },
+      "heading_deg": 191.6,
+      "speed": 0.0311,
+      "altitude_ft": 38000,
+      "speed_kts": 560
+    },
+    {
+      "id": "TRK-017",
+      "callsign": "HOSTILE-17",
+      "track_type": "전폭기",
+      "start": {
+        "lat": 38.62,
+        "lon": 129.35
+      },
+      "heading_deg": 186.7,
+      "speed": 0.0289,
+      "altitude_ft": 21000,
+      "speed_kts": 520
+    },
+    {
+      "id": "TRK-018",
+      "callsign": "HOSTILE-18",
+      "track_type": "정찰기",
+      "start": {
+        "lat": 41.64,
+        "lon": 124.95
+      },
+      "heading_deg": 181.5,
+      "speed": 0.0289,
+      "altitude_ft": 25000,
+      "speed_kts": 520
+    },
+    {
+      "id": "TRK-019",
+      "callsign": "HOSTILE-19",
+      "track_type": "순항체",
+      "start": {
+        "lat": 41.02,
+        "lon": 125.69
+      },
+      "heading_deg": 159.3,
+      "speed": 0.0267,
+      "altitude_ft": 35000,
+      "speed_kts": 480
+    },
+    {
+      "id": "TRK-020",
+      "callsign": "HOSTILE-20",
+      "track_type": "전투기",
+      "start": {
+        "lat": 41.43,
+        "lon": 127.63
+      },
+      "heading_deg": 177.3,
+      "speed": 0.0244,
+      "altitude_ft": 23000,
+      "speed_kts": 440
+    },
+    {
+      "id": "TRK-021",
+      "callsign": "HOSTILE-21",
+      "track_type": "고속기",
+      "start": {
+        "lat": 39.41,
+        "lon": 125.04
+      },
+      "heading_deg": 192.2,
+      "speed": 0.0378,
+      "altitude_ft": 31000,
+      "speed_kts": 680
+    },
+    {
+      "id": "TRK-022",
+      "callsign": "HOSTILE-22",
+      "track_type": "전폭기",
+      "start": {
+        "lat": 40.26,
+        "lon": 127
+      },
+      "heading_deg": 189.5,
+      "speed": 0.0344,
+      "altitude_ft": 32000,
+      "speed_kts": 620
+    },
+    {
+      "id": "TRK-023",
+      "callsign": "HOSTILE-23",
+      "track_type": "정찰기",
+      "start": {
+        "lat": 39.97,
+        "lon": 125.69
+      },
+      "heading_deg": 163.4,
+      "speed": 0.0267,
+      "altitude_ft": 27000,
+      "speed_kts": 480
+    },
+    {
+      "id": "TRK-024",
+      "callsign": "HOSTILE-24",
+      "track_type": "순항체",
+      "start": {
+        "lat": 41.39,
+        "lon": 130.54
+      },
+      "heading_deg": 158.5,
+      "speed": 0.0256,
+      "altitude_ft": 21000,
+      "speed_kts": 460
+    },
+    {
+      "id": "TRK-025",
+      "callsign": "HOSTILE-25",
+      "track_type": "전투기",
+      "start": {
+        "lat": 38.93,
+        "lon": 127.51
+      },
+      "heading_deg": 202.7,
+      "speed": 0.0322,
+      "altitude_ft": 37000,
+      "speed_kts": 580
+    },
+    {
+      "id": "TRK-026",
+      "callsign": "HOSTILE-26",
+      "track_type": "고속기",
+      "start": {
+        "lat": 39.81,
+        "lon": 128.42
+      },
+      "heading_deg": 160.1,
+      "speed": 0.03,
+      "altitude_ft": 32000,
+      "speed_kts": 540
+    },
+    {
+      "id": "TRK-027",
+      "callsign": "HOSTILE-27",
+      "track_type": "전폭기",
+      "start": {
+        "lat": 39.37,
+        "lon": 129.91
+      },
+      "heading_deg": 166.9,
+      "speed": 0.0256,
+      "altitude_ft": 23000,
+      "speed_kts": 460
+    },
+    {
+      "id": "TRK-028",
+      "callsign": "HOSTILE-28",
+      "track_type": "정찰기",
+      "start": {
+        "lat": 39.78,
+        "lon": 129.75
+      },
+      "heading_deg": 190.4,
+      "speed": 0.0372,
+      "altitude_ft": 31000,
+      "speed_kts": 670
+    },
+    {
+      "id": "TRK-029",
+      "callsign": "HOSTILE-29",
+      "track_type": "순항체",
+      "start": {
+        "lat": 40.23,
+        "lon": 126.08
+      },
+      "heading_deg": 195.1,
+      "speed": 0.035,
+      "altitude_ft": 37000,
+      "speed_kts": 630
+    },
+    {
+      "id": "TRK-030",
+      "callsign": "HOSTILE-30",
+      "track_type": "전투기",
+      "start": {
+        "lat": 40.96,
+        "lon": 125
+      },
+      "heading_deg": 168,
+      "speed": 0.0367,
+      "altitude_ft": 29000,
+      "speed_kts": 660
+    },
+    {
+      "id": "TRK-031",
+      "callsign": "HOSTILE-31",
+      "track_type": "고속기",
+      "start": {
+        "lat": 40.18,
+        "lon": 126.86
+      },
+      "heading_deg": 205.1,
+      "speed": 0.0306,
+      "altitude_ft": 21000,
+      "speed_kts": 550
+    },
+    {
+      "id": "TRK-032",
+      "callsign": "HOSTILE-32",
+      "track_type": "전폭기",
+      "start": {
+        "lat": 38.57,
+        "lon": 128.64
+      },
+      "heading_deg": 156.6,
+      "speed": 0.0261,
+      "altitude_ft": 22000,
+      "speed_kts": 470
+    },
+    {
+      "id": "TRK-033",
+      "callsign": "HOSTILE-33",
+      "track_type": "정찰기",
+      "start": {
+        "lat": 38.86,
+        "lon": 129.95
+      },
+      "heading_deg": 197.3,
+      "speed": 0.0367,
+      "altitude_ft": 34000,
+      "speed_kts": 660
+    },
+    {
+      "id": "TRK-034",
+      "callsign": "HOSTILE-34",
+      "track_type": "순항체",
+      "start": {
+        "lat": 39.77,
+        "lon": 126.96
+      },
+      "heading_deg": 164.9,
+      "speed": 0.0317,
+      "altitude_ft": 36000,
+      "speed_kts": 570
+    },
+    {
+      "id": "TRK-035",
+      "callsign": "HOSTILE-35",
+      "track_type": "전투기",
+      "start": {
+        "lat": 40.8,
+        "lon": 130
+      },
+      "heading_deg": 202.1,
+      "speed": 0.0378,
+      "altitude_ft": 23000,
+      "speed_kts": 680
+    },
+    {
+      "id": "TRK-036",
+      "callsign": "HOSTILE-36",
+      "track_type": "고속기",
+      "start": {
+        "lat": 41.72,
+        "lon": 128.9
+      },
+      "heading_deg": 194.6,
+      "speed": 0.0356,
+      "altitude_ft": 27000,
+      "speed_kts": 640
+    },
+    {
+      "id": "TRK-037",
+      "callsign": "HOSTILE-37",
+      "track_type": "전폭기",
+      "start": {
+        "lat": 39.16,
+        "lon": 128.82
+      },
+      "heading_deg": 161.4,
+      "speed": 0.0367,
+      "altitude_ft": 18000,
+      "speed_kts": 660
+    },
+    {
+      "id": "TRK-038",
+      "callsign": "HOSTILE-38",
+      "track_type": "정찰기",
+      "start": {
+        "lat": 41.52,
+        "lon": 125.27
+      },
+      "heading_deg": 183.7,
+      "speed": 0.0294,
+      "altitude_ft": 22000,
+      "speed_kts": 530
+    },
+    {
+      "id": "TRK-039",
+      "callsign": "HOSTILE-39",
+      "track_type": "순항체",
+      "start": {
+        "lat": 38.77,
+        "lon": 127.41
+      },
+      "heading_deg": 166.5,
+      "speed": 0.0289,
+      "altitude_ft": 26000,
+      "speed_kts": 520
+    },
+    {
+      "id": "TRK-040",
+      "callsign": "HOSTILE-40",
+      "track_type": "전투기",
+      "start": {
+        "lat": 40.03,
+        "lon": 128.24
+      },
+      "heading_deg": 186.1,
+      "speed": 0.0344,
+      "altitude_ft": 39000,
+      "speed_kts": 620
+    },
+    {
+      "id": "TRK-041",
+      "callsign": "HOSTILE-41",
+      "track_type": "고속기",
+      "start": {
+        "lat": 39.48,
+        "lon": 125.42
+      },
+      "heading_deg": 166.3,
+      "speed": 0.0283,
+      "altitude_ft": 37000,
+      "speed_kts": 510
+    },
+    {
+      "id": "TRK-042",
+      "callsign": "HOSTILE-42",
+      "track_type": "전폭기",
+      "start": {
+        "lat": 39.7,
+        "lon": 125.37
+      },
+      "heading_deg": 198.3,
+      "speed": 0.0344,
+      "altitude_ft": 25000,
+      "speed_kts": 620
+    },
+    {
+      "id": "TRK-043",
+      "callsign": "HOSTILE-43",
+      "track_type": "정찰기",
+      "start": {
+        "lat": 39.49,
+        "lon": 130.21
+      },
+      "heading_deg": 170.3,
+      "speed": 0.0333,
+      "altitude_ft": 27000,
+      "speed_kts": 600
+    },
+    {
+      "id": "TRK-044",
+      "callsign": "HOSTILE-44",
+      "track_type": "순항체",
+      "start": {
+        "lat": 39.88,
+        "lon": 125.95
+      },
+      "heading_deg": 193.6,
+      "speed": 0.025,
+      "altitude_ft": 36000,
+      "speed_kts": 450
+    },
+    {
+      "id": "TRK-045",
+      "callsign": "HOSTILE-45",
+      "track_type": "전투기",
+      "start": {
+        "lat": 39.48,
+        "lon": 130.36
+      },
+      "heading_deg": 152.6,
+      "speed": 0.0367,
+      "altitude_ft": 30000,
+      "speed_kts": 660
+    },
+    {
+      "id": "TRK-046",
+      "callsign": "HOSTILE-46",
+      "track_type": "고속기",
+      "start": {
+        "lat": 39.45,
+        "lon": 126.74
+      },
+      "heading_deg": 152,
+      "speed": 0.0378,
+      "altitude_ft": 28000,
+      "speed_kts": 680
+    },
+    {
+      "id": "TRK-047",
+      "callsign": "HOSTILE-47",
+      "track_type": "전폭기",
+      "start": {
+        "lat": 41.31,
+        "lon": 129.99
+      },
+      "heading_deg": 158.2,
+      "speed": 0.03,
+      "altitude_ft": 25000,
+      "speed_kts": 540
+    },
+    {
+      "id": "TRK-048",
+      "callsign": "HOSTILE-48",
+      "track_type": "정찰기",
+      "start": {
+        "lat": 39.09,
+        "lon": 128.84
+      },
+      "heading_deg": 154.9,
+      "speed": 0.0256,
+      "altitude_ft": 38000,
+      "speed_kts": 460
+    },
+    {
+      "id": "TRK-049",
+      "callsign": "HOSTILE-49",
+      "track_type": "순항체",
+      "start": {
+        "lat": 41.19,
+        "lon": 127.38
+      },
+      "heading_deg": 197.9,
+      "speed": 0.0317,
+      "altitude_ft": 18000,
+      "speed_kts": 570
+    },
+    {
+      "id": "TRK-050",
+      "callsign": "HOSTILE-50",
+      "track_type": "전투기",
+      "start": {
+        "lat": 39.99,
+        "lon": 125.76
+      },
+      "heading_deg": 181.8,
+      "speed": 0.0344,
+      "altitude_ft": 29000,
+      "speed_kts": 620
+    }
+  ]
+}
